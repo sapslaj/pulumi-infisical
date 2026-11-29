@@ -44,27 +44,31 @@ export class SecretImport extends pulumi.CustomResource {
     }
 
     /**
-     * The environment slug of the secret import to modify/create
+     * The slug of the environment to import secrets into (the destination), such as <span pulumi-lang-nodejs="`prod`" pulumi-lang-dotnet="`Prod`" pulumi-lang-go="`prod`" pulumi-lang-python="`prod`" pulumi-lang-yaml="`prod`" pulumi-lang-java="`prod`" pulumi-lang-hcl="`prod`">`prod`</span>.
      */
     declare public readonly environmentSlug: pulumi.Output<string>;
     /**
-     * The path where the secret should be imported
+     * The path of the folder to import secrets into (the destination), such as `/` or `/app`.
      */
     declare public readonly folderPath: pulumi.Output<string>;
     /**
-     * The environment slug of the secret import to modify/create
+     * The slug of the environment to import secrets from (the source), such as <span pulumi-lang-nodejs="`dev`" pulumi-lang-dotnet="`Dev`" pulumi-lang-go="`dev`" pulumi-lang-python="`dev`" pulumi-lang-yaml="`dev`" pulumi-lang-java="`dev`" pulumi-lang-hcl="`dev`">`dev`</span>. It belongs to <span pulumi-lang-nodejs="`importProjectId`" pulumi-lang-dotnet="`ImportProjectId`" pulumi-lang-go="`importProjectId`" pulumi-lang-python="`import_project_id`" pulumi-lang-yaml="`importProjectId`" pulumi-lang-java="`importProjectId`" pulumi-lang-hcl="`import_project_id`">`importProjectId`</span> when that is set, and to <span pulumi-lang-nodejs="`projectId`" pulumi-lang-dotnet="`ProjectId`" pulumi-lang-go="`projectId`" pulumi-lang-python="`project_id`" pulumi-lang-yaml="`projectId`" pulumi-lang-java="`projectId`" pulumi-lang-hcl="`project_id`">`projectId`</span> otherwise.
      */
     declare public readonly importEnvironmentSlug: pulumi.Output<string>;
     /**
-     * The path where the secret should be imported from
+     * The path of the folder to import secrets from (the source), such as `/shared`.
      */
     declare public readonly importFolderPath: pulumi.Output<string>;
     /**
-     * The<span pulumi-lang-nodejs=" isReplication " pulumi-lang-dotnet=" IsReplication " pulumi-lang-go=" isReplication " pulumi-lang-python=" is_replication " pulumi-lang-yaml=" isReplication " pulumi-lang-java=" isReplication " pulumi-lang-hcl=" is_replication "> isReplication </span>of the secret import to modify/create
+     * The ID of the project to import secrets from (the source). Omit it to import from <span pulumi-lang-nodejs="`projectId`" pulumi-lang-dotnet="`ProjectId`" pulumi-lang-go="`projectId`" pulumi-lang-python="`project_id`" pulumi-lang-yaml="`projectId`" pulumi-lang-java="`projectId`" pulumi-lang-hcl="`project_id`">`projectId`</span>, and don't set it to <span pulumi-lang-nodejs="`projectId`" pulumi-lang-dotnet="`ProjectId`" pulumi-lang-go="`projectId`" pulumi-lang-python="`project_id`" pulumi-lang-yaml="`projectId`" pulumi-lang-java="`projectId`" pulumi-lang-hcl="`project_id`">`projectId`</span>. A cross-project import needs cross-project secret sharing turned on for the organization and a project grant in the source project, and can't use replication. Requires Infisical v0.167.17 or later.
+     */
+    declare public readonly importProjectId: pulumi.Output<string | undefined>;
+    /**
+     * When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, Infisical copies the source secrets into the destination instead of reading them from the source. If an approval policy applies to the destination, the copies are sent as approval requests. Replication needs a plan that includes secret approvals, and cross-project imports can't use it.
      */
     declare public readonly isReplication: pulumi.Output<boolean>;
     /**
-     * The Infisical project ID
+     * The ID of the project to import secrets into (the destination).
      */
     declare public readonly projectId: pulumi.Output<string>;
 
@@ -85,6 +89,7 @@ export class SecretImport extends pulumi.CustomResource {
             resourceInputs["folderPath"] = state?.folderPath;
             resourceInputs["importEnvironmentSlug"] = state?.importEnvironmentSlug;
             resourceInputs["importFolderPath"] = state?.importFolderPath;
+            resourceInputs["importProjectId"] = state?.importProjectId;
             resourceInputs["isReplication"] = state?.isReplication;
             resourceInputs["projectId"] = state?.projectId;
         } else {
@@ -111,6 +116,7 @@ export class SecretImport extends pulumi.CustomResource {
             resourceInputs["folderPath"] = args?.folderPath;
             resourceInputs["importEnvironmentSlug"] = args?.importEnvironmentSlug;
             resourceInputs["importFolderPath"] = args?.importFolderPath;
+            resourceInputs["importProjectId"] = args?.importProjectId;
             resourceInputs["isReplication"] = args?.isReplication;
             resourceInputs["projectId"] = args?.projectId;
         }
@@ -124,27 +130,31 @@ export class SecretImport extends pulumi.CustomResource {
  */
 export interface SecretImportState {
     /**
-     * The environment slug of the secret import to modify/create
+     * The slug of the environment to import secrets into (the destination), such as <span pulumi-lang-nodejs="`prod`" pulumi-lang-dotnet="`Prod`" pulumi-lang-go="`prod`" pulumi-lang-python="`prod`" pulumi-lang-yaml="`prod`" pulumi-lang-java="`prod`" pulumi-lang-hcl="`prod`">`prod`</span>.
      */
     environmentSlug?: pulumi.Input<string | undefined>;
     /**
-     * The path where the secret should be imported
+     * The path of the folder to import secrets into (the destination), such as `/` or `/app`.
      */
     folderPath?: pulumi.Input<string | undefined>;
     /**
-     * The environment slug of the secret import to modify/create
+     * The slug of the environment to import secrets from (the source), such as <span pulumi-lang-nodejs="`dev`" pulumi-lang-dotnet="`Dev`" pulumi-lang-go="`dev`" pulumi-lang-python="`dev`" pulumi-lang-yaml="`dev`" pulumi-lang-java="`dev`" pulumi-lang-hcl="`dev`">`dev`</span>. It belongs to <span pulumi-lang-nodejs="`importProjectId`" pulumi-lang-dotnet="`ImportProjectId`" pulumi-lang-go="`importProjectId`" pulumi-lang-python="`import_project_id`" pulumi-lang-yaml="`importProjectId`" pulumi-lang-java="`importProjectId`" pulumi-lang-hcl="`import_project_id`">`importProjectId`</span> when that is set, and to <span pulumi-lang-nodejs="`projectId`" pulumi-lang-dotnet="`ProjectId`" pulumi-lang-go="`projectId`" pulumi-lang-python="`project_id`" pulumi-lang-yaml="`projectId`" pulumi-lang-java="`projectId`" pulumi-lang-hcl="`project_id`">`projectId`</span> otherwise.
      */
     importEnvironmentSlug?: pulumi.Input<string | undefined>;
     /**
-     * The path where the secret should be imported from
+     * The path of the folder to import secrets from (the source), such as `/shared`.
      */
     importFolderPath?: pulumi.Input<string | undefined>;
     /**
-     * The<span pulumi-lang-nodejs=" isReplication " pulumi-lang-dotnet=" IsReplication " pulumi-lang-go=" isReplication " pulumi-lang-python=" is_replication " pulumi-lang-yaml=" isReplication " pulumi-lang-java=" isReplication " pulumi-lang-hcl=" is_replication "> isReplication </span>of the secret import to modify/create
+     * The ID of the project to import secrets from (the source). Omit it to import from <span pulumi-lang-nodejs="`projectId`" pulumi-lang-dotnet="`ProjectId`" pulumi-lang-go="`projectId`" pulumi-lang-python="`project_id`" pulumi-lang-yaml="`projectId`" pulumi-lang-java="`projectId`" pulumi-lang-hcl="`project_id`">`projectId`</span>, and don't set it to <span pulumi-lang-nodejs="`projectId`" pulumi-lang-dotnet="`ProjectId`" pulumi-lang-go="`projectId`" pulumi-lang-python="`project_id`" pulumi-lang-yaml="`projectId`" pulumi-lang-java="`projectId`" pulumi-lang-hcl="`project_id`">`projectId`</span>. A cross-project import needs cross-project secret sharing turned on for the organization and a project grant in the source project, and can't use replication. Requires Infisical v0.167.17 or later.
+     */
+    importProjectId?: pulumi.Input<string | undefined>;
+    /**
+     * When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, Infisical copies the source secrets into the destination instead of reading them from the source. If an approval policy applies to the destination, the copies are sent as approval requests. Replication needs a plan that includes secret approvals, and cross-project imports can't use it.
      */
     isReplication?: pulumi.Input<boolean | undefined>;
     /**
-     * The Infisical project ID
+     * The ID of the project to import secrets into (the destination).
      */
     projectId?: pulumi.Input<string | undefined>;
 }
@@ -154,27 +164,31 @@ export interface SecretImportState {
  */
 export interface SecretImportArgs {
     /**
-     * The environment slug of the secret import to modify/create
+     * The slug of the environment to import secrets into (the destination), such as <span pulumi-lang-nodejs="`prod`" pulumi-lang-dotnet="`Prod`" pulumi-lang-go="`prod`" pulumi-lang-python="`prod`" pulumi-lang-yaml="`prod`" pulumi-lang-java="`prod`" pulumi-lang-hcl="`prod`">`prod`</span>.
      */
     environmentSlug: pulumi.Input<string>;
     /**
-     * The path where the secret should be imported
+     * The path of the folder to import secrets into (the destination), such as `/` or `/app`.
      */
     folderPath: pulumi.Input<string>;
     /**
-     * The environment slug of the secret import to modify/create
+     * The slug of the environment to import secrets from (the source), such as <span pulumi-lang-nodejs="`dev`" pulumi-lang-dotnet="`Dev`" pulumi-lang-go="`dev`" pulumi-lang-python="`dev`" pulumi-lang-yaml="`dev`" pulumi-lang-java="`dev`" pulumi-lang-hcl="`dev`">`dev`</span>. It belongs to <span pulumi-lang-nodejs="`importProjectId`" pulumi-lang-dotnet="`ImportProjectId`" pulumi-lang-go="`importProjectId`" pulumi-lang-python="`import_project_id`" pulumi-lang-yaml="`importProjectId`" pulumi-lang-java="`importProjectId`" pulumi-lang-hcl="`import_project_id`">`importProjectId`</span> when that is set, and to <span pulumi-lang-nodejs="`projectId`" pulumi-lang-dotnet="`ProjectId`" pulumi-lang-go="`projectId`" pulumi-lang-python="`project_id`" pulumi-lang-yaml="`projectId`" pulumi-lang-java="`projectId`" pulumi-lang-hcl="`project_id`">`projectId`</span> otherwise.
      */
     importEnvironmentSlug: pulumi.Input<string>;
     /**
-     * The path where the secret should be imported from
+     * The path of the folder to import secrets from (the source), such as `/shared`.
      */
     importFolderPath: pulumi.Input<string>;
     /**
-     * The<span pulumi-lang-nodejs=" isReplication " pulumi-lang-dotnet=" IsReplication " pulumi-lang-go=" isReplication " pulumi-lang-python=" is_replication " pulumi-lang-yaml=" isReplication " pulumi-lang-java=" isReplication " pulumi-lang-hcl=" is_replication "> isReplication </span>of the secret import to modify/create
+     * The ID of the project to import secrets from (the source). Omit it to import from <span pulumi-lang-nodejs="`projectId`" pulumi-lang-dotnet="`ProjectId`" pulumi-lang-go="`projectId`" pulumi-lang-python="`project_id`" pulumi-lang-yaml="`projectId`" pulumi-lang-java="`projectId`" pulumi-lang-hcl="`project_id`">`projectId`</span>, and don't set it to <span pulumi-lang-nodejs="`projectId`" pulumi-lang-dotnet="`ProjectId`" pulumi-lang-go="`projectId`" pulumi-lang-python="`project_id`" pulumi-lang-yaml="`projectId`" pulumi-lang-java="`projectId`" pulumi-lang-hcl="`project_id`">`projectId`</span>. A cross-project import needs cross-project secret sharing turned on for the organization and a project grant in the source project, and can't use replication. Requires Infisical v0.167.17 or later.
+     */
+    importProjectId?: pulumi.Input<string | undefined>;
+    /**
+     * When <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span>, Infisical copies the source secrets into the destination instead of reading them from the source. If an approval policy applies to the destination, the copies are sent as approval requests. Replication needs a plan that includes secret approvals, and cross-project imports can't use it.
      */
     isReplication: pulumi.Input<boolean>;
     /**
-     * The Infisical project ID
+     * The ID of the project to import secrets into (the destination).
      */
     projectId: pulumi.Input<string>;
 }
