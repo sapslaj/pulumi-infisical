@@ -58,9 +58,13 @@ export class AppConnectionChef extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The Gateway ID to use for the app connection. If not specified, the Internet Gateway will be used.
+     * The Gateway ID to use for the app connection. Conflicts with <span pulumi-lang-nodejs="`gatewayPoolId`" pulumi-lang-dotnet="`GatewayPoolId`" pulumi-lang-go="`gatewayPoolId`" pulumi-lang-python="`gateway_pool_id`" pulumi-lang-yaml="`gatewayPoolId`" pulumi-lang-java="`gatewayPoolId`" pulumi-lang-hcl="`gateway_pool_id`">`gatewayPoolId`</span>. If neither is specified, the Internet Gateway will be used.
      */
     declare public readonly gatewayId: pulumi.Output<string | undefined>;
+    /**
+     * The ID of the gateway pool to use for the app connection, instead of a single gateway. Conflicts with <span pulumi-lang-nodejs="`gatewayId`" pulumi-lang-dotnet="`GatewayId`" pulumi-lang-go="`gatewayId`" pulumi-lang-python="`gateway_id`" pulumi-lang-yaml="`gatewayId`" pulumi-lang-java="`gatewayId`" pulumi-lang-hcl="`gateway_id`">`gatewayId`</span>. Gateway pools require an Infisical Enterprise plan. Requires Infisical v0.159.29 or later.
+     */
+    declare public readonly gatewayPoolId: pulumi.Output<string | undefined>;
     /**
      * The method used to authenticate with Chef. Possible values are: user-key
      */
@@ -91,6 +95,7 @@ export class AppConnectionChef extends pulumi.CustomResource {
             resourceInputs["credentialsHash"] = state?.credentialsHash;
             resourceInputs["description"] = state?.description;
             resourceInputs["gatewayId"] = state?.gatewayId;
+            resourceInputs["gatewayPoolId"] = state?.gatewayPoolId;
             resourceInputs["method"] = state?.method;
             resourceInputs["name"] = state?.name;
             resourceInputs["projectId"] = state?.projectId;
@@ -105,6 +110,7 @@ export class AppConnectionChef extends pulumi.CustomResource {
             resourceInputs["credentials"] = args?.credentials;
             resourceInputs["description"] = args?.description;
             resourceInputs["gatewayId"] = args?.gatewayId;
+            resourceInputs["gatewayPoolId"] = args?.gatewayPoolId;
             resourceInputs["method"] = args?.method;
             resourceInputs["name"] = args?.name;
             resourceInputs["projectId"] = args?.projectId;
@@ -132,9 +138,13 @@ export interface AppConnectionChefState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The Gateway ID to use for the app connection. If not specified, the Internet Gateway will be used.
+     * The Gateway ID to use for the app connection. Conflicts with <span pulumi-lang-nodejs="`gatewayPoolId`" pulumi-lang-dotnet="`GatewayPoolId`" pulumi-lang-go="`gatewayPoolId`" pulumi-lang-python="`gateway_pool_id`" pulumi-lang-yaml="`gatewayPoolId`" pulumi-lang-java="`gatewayPoolId`" pulumi-lang-hcl="`gateway_pool_id`">`gatewayPoolId`</span>. If neither is specified, the Internet Gateway will be used.
      */
     gatewayId?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the gateway pool to use for the app connection, instead of a single gateway. Conflicts with <span pulumi-lang-nodejs="`gatewayId`" pulumi-lang-dotnet="`GatewayId`" pulumi-lang-go="`gatewayId`" pulumi-lang-python="`gateway_id`" pulumi-lang-yaml="`gatewayId`" pulumi-lang-java="`gatewayId`" pulumi-lang-hcl="`gateway_id`">`gatewayId`</span>. Gateway pools require an Infisical Enterprise plan. Requires Infisical v0.159.29 or later.
+     */
+    gatewayPoolId?: pulumi.Input<string | undefined>;
     /**
      * The method used to authenticate with Chef. Possible values are: user-key
      */
@@ -162,9 +172,13 @@ export interface AppConnectionChefArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The Gateway ID to use for the app connection. If not specified, the Internet Gateway will be used.
+     * The Gateway ID to use for the app connection. Conflicts with <span pulumi-lang-nodejs="`gatewayPoolId`" pulumi-lang-dotnet="`GatewayPoolId`" pulumi-lang-go="`gatewayPoolId`" pulumi-lang-python="`gateway_pool_id`" pulumi-lang-yaml="`gatewayPoolId`" pulumi-lang-java="`gatewayPoolId`" pulumi-lang-hcl="`gateway_pool_id`">`gatewayPoolId`</span>. If neither is specified, the Internet Gateway will be used.
      */
     gatewayId?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the gateway pool to use for the app connection, instead of a single gateway. Conflicts with <span pulumi-lang-nodejs="`gatewayId`" pulumi-lang-dotnet="`GatewayId`" pulumi-lang-go="`gatewayId`" pulumi-lang-python="`gateway_id`" pulumi-lang-yaml="`gatewayId`" pulumi-lang-java="`gatewayId`" pulumi-lang-hcl="`gateway_id`">`gatewayId`</span>. Gateway pools require an Infisical Enterprise plan. Requires Infisical v0.159.29 or later.
+     */
+    gatewayPoolId?: pulumi.Input<string | undefined>;
     /**
      * The method used to authenticate with Chef. Possible values are: user-key
      */

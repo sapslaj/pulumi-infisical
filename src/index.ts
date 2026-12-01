@@ -20,6 +20,11 @@ export type AppConnection1password = import("./appConnection1password").AppConne
 export const AppConnection1password: typeof import("./appConnection1password").AppConnection1password = null as any;
 utilities.lazyLoad(exports, ["AppConnection1password"], () => require("./appConnection1password"));
 
+export { AppConnectionAdcsArgs, AppConnectionAdcsState } from "./appConnectionAdcs";
+export type AppConnectionAdcs = import("./appConnectionAdcs").AppConnectionAdcs;
+export const AppConnectionAdcs: typeof import("./appConnectionAdcs").AppConnectionAdcs = null as any;
+utilities.lazyLoad(exports, ["AppConnectionAdcs"], () => require("./appConnectionAdcs"));
+
 export { AppConnectionAwsArgs, AppConnectionAwsState } from "./appConnectionAws";
 export type AppConnectionAws = import("./appConnectionAws").AppConnectionAws;
 export const AppConnectionAws: typeof import("./appConnectionAws").AppConnectionAws = null as any;
@@ -250,6 +255,11 @@ export type CertManagerExternalCaDigicert = import("./certManagerExternalCaDigic
 export const CertManagerExternalCaDigicert: typeof import("./certManagerExternalCaDigicert").CertManagerExternalCaDigicert = null as any;
 utilities.lazyLoad(exports, ["CertManagerExternalCaDigicert"], () => require("./certManagerExternalCaDigicert"));
 
+export { CertManagerExternalCaMicrosoftAdcsArgs, CertManagerExternalCaMicrosoftAdcsState } from "./certManagerExternalCaMicrosoftAdcs";
+export type CertManagerExternalCaMicrosoftAdcs = import("./certManagerExternalCaMicrosoftAdcs").CertManagerExternalCaMicrosoftAdcs;
+export const CertManagerExternalCaMicrosoftAdcs: typeof import("./certManagerExternalCaMicrosoftAdcs").CertManagerExternalCaMicrosoftAdcs = null as any;
+utilities.lazyLoad(exports, ["CertManagerExternalCaMicrosoftAdcs"], () => require("./certManagerExternalCaMicrosoftAdcs"));
+
 export { CertManagerGroupArgs, CertManagerGroupState } from "./certManagerGroup";
 export type CertManagerGroup = import("./certManagerGroup").CertManagerGroup;
 export const CertManagerGroup: typeof import("./certManagerGroup").CertManagerGroup = null as any;
@@ -379,6 +389,16 @@ export { DynamicSecretSqlDatabaseArgs, DynamicSecretSqlDatabaseState } from "./d
 export type DynamicSecretSqlDatabase = import("./dynamicSecretSqlDatabase").DynamicSecretSqlDatabase;
 export const DynamicSecretSqlDatabase: typeof import("./dynamicSecretSqlDatabase").DynamicSecretSqlDatabase = null as any;
 utilities.lazyLoad(exports, ["DynamicSecretSqlDatabase"], () => require("./dynamicSecretSqlDatabase"));
+
+export { EmailDomainArgs, EmailDomainState } from "./emailDomain";
+export type EmailDomain = import("./emailDomain").EmailDomain;
+export const EmailDomain: typeof import("./emailDomain").EmailDomain = null as any;
+utilities.lazyLoad(exports, ["EmailDomain"], () => require("./emailDomain"));
+
+export { EmailDomainVerificationArgs, EmailDomainVerificationState } from "./emailDomainVerification";
+export type EmailDomainVerification = import("./emailDomainVerification").EmailDomainVerification;
+export const EmailDomainVerification: typeof import("./emailDomainVerification").EmailDomainVerification = null as any;
+utilities.lazyLoad(exports, ["EmailDomainVerification"], () => require("./emailDomainVerification"));
 
 export { ExternalKmsAwsArgs, ExternalKmsAwsState } from "./externalKmsAws";
 export type ExternalKmsAws = import("./externalKmsAws").ExternalKmsAws;
@@ -948,6 +968,16 @@ export type SecretValidationRuleStaticSecrets = import("./secretValidationRuleSt
 export const SecretValidationRuleStaticSecrets: typeof import("./secretValidationRuleStaticSecrets").SecretValidationRuleStaticSecrets = null as any;
 utilities.lazyLoad(exports, ["SecretValidationRuleStaticSecrets"], () => require("./secretValidationRuleStaticSecrets"));
 
+export { SsoOidcArgs, SsoOidcState } from "./ssoOidc";
+export type SsoOidc = import("./ssoOidc").SsoOidc;
+export const SsoOidc: typeof import("./ssoOidc").SsoOidc = null as any;
+utilities.lazyLoad(exports, ["SsoOidc"], () => require("./ssoOidc"));
+
+export { SsoSettingsArgs, SsoSettingsState } from "./ssoSettings";
+export type SsoSettings = import("./ssoSettings").SsoSettings;
+export const SsoSettings: typeof import("./ssoSettings").SsoSettings = null as any;
+utilities.lazyLoad(exports, ["SsoSettings"], () => require("./ssoSettings"));
+
 export { SubOrganizationArgs, SubOrganizationState } from "./subOrganization";
 export type SubOrganization = import("./subOrganization").SubOrganization;
 export const SubOrganization: typeof import("./subOrganization").SubOrganization = null as any;
@@ -983,6 +1013,8 @@ const _module = {
                 return new Alert(name, <any>undefined, { urn })
             case "infisical:index/appConnection1password:AppConnection1password":
                 return new AppConnection1password(name, <any>undefined, { urn })
+            case "infisical:index/appConnectionAdcs:AppConnectionAdcs":
+                return new AppConnectionAdcs(name, <any>undefined, { urn })
             case "infisical:index/appConnectionAws:AppConnectionAws":
                 return new AppConnectionAws(name, <any>undefined, { urn })
             case "infisical:index/appConnectionAzureAppConfiguration:AppConnectionAzureAppConfiguration":
@@ -1075,6 +1107,8 @@ const _module = {
                 return new CertManagerExternalCaAdcs(name, <any>undefined, { urn })
             case "infisical:index/certManagerExternalCaDigicert:CertManagerExternalCaDigicert":
                 return new CertManagerExternalCaDigicert(name, <any>undefined, { urn })
+            case "infisical:index/certManagerExternalCaMicrosoftAdcs:CertManagerExternalCaMicrosoftAdcs":
+                return new CertManagerExternalCaMicrosoftAdcs(name, <any>undefined, { urn })
             case "infisical:index/certManagerGroup:CertManagerGroup":
                 return new CertManagerGroup(name, <any>undefined, { urn })
             case "infisical:index/certManagerIdentity:CertManagerIdentity":
@@ -1127,6 +1161,10 @@ const _module = {
                 return new DynamicSecretOpenrouter(name, <any>undefined, { urn })
             case "infisical:index/dynamicSecretSqlDatabase:DynamicSecretSqlDatabase":
                 return new DynamicSecretSqlDatabase(name, <any>undefined, { urn })
+            case "infisical:index/emailDomain:EmailDomain":
+                return new EmailDomain(name, <any>undefined, { urn })
+            case "infisical:index/emailDomainVerification:EmailDomainVerification":
+                return new EmailDomainVerification(name, <any>undefined, { urn })
             case "infisical:index/externalKmsAws:ExternalKmsAws":
                 return new ExternalKmsAws(name, <any>undefined, { urn })
             case "infisical:index/gateway:Gateway":
@@ -1309,6 +1347,10 @@ const _module = {
                 return new SecretValidationRuleSecretRotations(name, <any>undefined, { urn })
             case "infisical:index/secretValidationRuleStaticSecrets:SecretValidationRuleStaticSecrets":
                 return new SecretValidationRuleStaticSecrets(name, <any>undefined, { urn })
+            case "infisical:index/ssoOidc:SsoOidc":
+                return new SsoOidc(name, <any>undefined, { urn })
+            case "infisical:index/ssoSettings:SsoSettings":
+                return new SsoSettings(name, <any>undefined, { urn })
             case "infisical:index/subOrganization:SubOrganization":
                 return new SubOrganization(name, <any>undefined, { urn })
             case "infisical:index/subOrganizationGroup:SubOrganizationGroup":
@@ -1323,6 +1365,7 @@ const _module = {
 pulumi.runtime.registerResourceModule("infisical", "index/accessApprovalPolicy", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/alert", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/appConnection1password", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAdcs", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAws", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAzureAppConfiguration", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAzureClientSecrets", _module)
@@ -1369,6 +1412,7 @@ pulumi.runtime.registerResourceModule("infisical", "index/certManagerCertificate
 pulumi.runtime.registerResourceModule("infisical", "index/certManagerExternalCaAcme", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/certManagerExternalCaAdcs", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/certManagerExternalCaDigicert", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/certManagerExternalCaMicrosoftAdcs", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/certManagerGroup", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/certManagerIdentity", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/certManagerInternalCa", _module)
@@ -1395,6 +1439,8 @@ pulumi.runtime.registerResourceModule("infisical", "index/dynamicSecretMongoAtla
 pulumi.runtime.registerResourceModule("infisical", "index/dynamicSecretMongoDb", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/dynamicSecretOpenrouter", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/dynamicSecretSqlDatabase", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/emailDomain", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/emailDomainVerification", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/externalKmsAws", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/gateway", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/gatewayEnrollmentToken", _module)
@@ -1486,6 +1532,8 @@ pulumi.runtime.registerResourceModule("infisical", "index/secretTag", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretValidationRuleDynamicSecrets", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretValidationRuleSecretRotations", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretValidationRuleStaticSecrets", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/ssoOidc", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/ssoSettings", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/subOrganization", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/subOrganizationGroup", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/webhook", _module)

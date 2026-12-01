@@ -158,6 +158,21 @@ export interface AppConnection1passwordCredentials {
     instanceUrl: pulumi.Input<string>;
 }
 
+export interface AppConnectionAdcsCredentials {
+    /**
+     * The host name, FQDN or IP address of the AD CS server, as the gateway resolves it, for example `ca01.corp.example.com`.
+     */
+    host: pulumi.Input<string>;
+    /**
+     * The password of the Windows account.
+     */
+    password: pulumi.Input<string>;
+    /**
+     * The Windows account used for enrollment, in the form `DOMAIN\user` or `user@domain`.
+     */
+    username: pulumi.Input<string>;
+}
+
 export interface AppConnectionAwsCredentials {
     /**
      * The AWS Access Key ID used to authenticate requests to AWS services. Required for access-key access method. For more details, refer to the documentation here infisical.com/docs/integrations/app-connections/aws#access-key
@@ -2538,6 +2553,28 @@ export interface DynamicSecretSqlDatabaseMetadata {
     value: pulumi.Input<string>;
 }
 
+export interface EmailDomainVerificationRecord {
+    /**
+     * The name of the DNS record (`_infisical-verification.<domain>`).
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The type of the DNS record (`TXT`).
+     */
+    type?: pulumi.Input<string | undefined>;
+    /**
+     * The content of the DNS record (`infisical-domain-verification=<code>`).
+     */
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface EmailDomainVerificationTimeouts {
+    /**
+     * How long Terraform retries the verification while the DNS TXT record is not found, such as "5m" or "30m". Defaults to 10m.
+     */
+    create?: pulumi.Input<string | undefined>;
+}
+
 export interface ExternalKmsAwsConfiguration {
     /**
      * The AWS KMS key ID to use for the external KMS. For more details, refer to the documentation here https://infisical.com/docs/documentation/platform/kms-configuration/aws-kms#param-aws-kms-key-id
@@ -3610,6 +3647,10 @@ export interface ProviderAuthOidc {
      * Machine identity ID. This attribute can also be set using the `INFISICAL_MACHINE_IDENTITY_ID` environment variable
      */
     identityId?: pulumi.Input<string | undefined>;
+    /**
+     * The OIDC JWT to log in with. Use this attribute when the JWT comes from a Terraform value, such as a variable or a data source. In most cases, use <span pulumi-lang-nodejs="`tokenEnvironmentVariableName`" pulumi-lang-dotnet="`TokenEnvironmentVariableName`" pulumi-lang-go="`tokenEnvironmentVariableName`" pulumi-lang-python="`token_environment_variable_name`" pulumi-lang-yaml="`tokenEnvironmentVariableName`" pulumi-lang-java="`tokenEnvironmentVariableName`" pulumi-lang-hcl="`token_environment_variable_name`">`tokenEnvironmentVariableName`</span> instead. If you do not set <span pulumi-lang-nodejs="`jwt`" pulumi-lang-dotnet="`Jwt`" pulumi-lang-go="`jwt`" pulumi-lang-python="`jwt`" pulumi-lang-yaml="`jwt`" pulumi-lang-java="`jwt`" pulumi-lang-hcl="`jwt`">`jwt`</span>, the provider reads the JWT from the environment variable that <span pulumi-lang-nodejs="`tokenEnvironmentVariableName`" pulumi-lang-dotnet="`TokenEnvironmentVariableName`" pulumi-lang-go="`tokenEnvironmentVariableName`" pulumi-lang-python="`token_environment_variable_name`" pulumi-lang-yaml="`tokenEnvironmentVariableName`" pulumi-lang-java="`tokenEnvironmentVariableName`" pulumi-lang-hcl="`token_environment_variable_name`">`tokenEnvironmentVariableName`</span> names, or from `INFISICAL_AUTH_JWT` by default. Conflicts with <span pulumi-lang-nodejs="`tokenEnvironmentVariableName`" pulumi-lang-dotnet="`TokenEnvironmentVariableName`" pulumi-lang-go="`tokenEnvironmentVariableName`" pulumi-lang-python="`token_environment_variable_name`" pulumi-lang-yaml="`tokenEnvironmentVariableName`" pulumi-lang-java="`tokenEnvironmentVariableName`" pulumi-lang-hcl="`token_environment_variable_name`">`tokenEnvironmentVariableName`</span>.
+     */
+    jwt?: pulumi.Input<string | undefined>;
     /**
      * The environment variable name for the OIDC JWT token. This attribute can also be set using the `INFISICAL_OIDC_AUTH_TOKEN_KEY_NAME` environment variable. Default is `INFISICAL_AUTH_JWT`.
      */
@@ -5003,6 +5044,29 @@ export interface SecretValidationRuleStaticSecretsConstraintsValueConstraints {
      * Set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`" pulumi-lang-hcl="`true`">`true`</span> to reject a value that another secret in the rule's scope already holds. Requires blind indexing on the project. Omit to allow a value another secret already holds.
      */
     uniqueWithinScope?: pulumi.Input<boolean | undefined>;
+}
+
+export interface SsoOidcCustom {
+    /**
+     * The authorization endpoint of the identity provider.
+     */
+    authorizationEndpoint: pulumi.Input<string>;
+    /**
+     * The issuer of the identity provider.
+     */
+    issuer: pulumi.Input<string>;
+    /**
+     * The URL of the OIDC JWKS endpoint.
+     */
+    jwksUri: pulumi.Input<string>;
+    /**
+     * The token endpoint to use for OIDC token exchange.
+     */
+    tokenEndpoint: pulumi.Input<string>;
+    /**
+     * The userinfo endpoint to get user information from the OIDC provider.
+     */
+    userinfoEndpoint: pulumi.Input<string>;
 }
 
 export interface SubOrganizationGroupRole {

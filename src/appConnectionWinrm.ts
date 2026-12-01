@@ -58,9 +58,13 @@ export class AppConnectionWinrm extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The Gateway ID to use for the app connection. Windows (WinRM) connections can only reach the host through a gateway.
+     * The Gateway ID to use for the app connection. Windows (WinRM) connections can only reach the host through a gateway, so set either <span pulumi-lang-nodejs="`gatewayId`" pulumi-lang-dotnet="`GatewayId`" pulumi-lang-go="`gatewayId`" pulumi-lang-python="`gateway_id`" pulumi-lang-yaml="`gatewayId`" pulumi-lang-java="`gatewayId`" pulumi-lang-hcl="`gateway_id`">`gatewayId`</span> or <span pulumi-lang-nodejs="`gatewayPoolId`" pulumi-lang-dotnet="`GatewayPoolId`" pulumi-lang-go="`gatewayPoolId`" pulumi-lang-python="`gateway_pool_id`" pulumi-lang-yaml="`gatewayPoolId`" pulumi-lang-java="`gatewayPoolId`" pulumi-lang-hcl="`gateway_pool_id`">`gatewayPoolId`</span>.
      */
-    declare public readonly gatewayId: pulumi.Output<string>;
+    declare public readonly gatewayId: pulumi.Output<string | undefined>;
+    /**
+     * The ID of the gateway pool to use for the app connection, instead of a single gateway. Windows (WinRM) connections can only reach the host through a gateway, so set either <span pulumi-lang-nodejs="`gatewayId`" pulumi-lang-dotnet="`GatewayId`" pulumi-lang-go="`gatewayId`" pulumi-lang-python="`gateway_id`" pulumi-lang-yaml="`gatewayId`" pulumi-lang-java="`gatewayId`" pulumi-lang-hcl="`gateway_id`">`gatewayId`</span> or <span pulumi-lang-nodejs="`gatewayPoolId`" pulumi-lang-dotnet="`GatewayPoolId`" pulumi-lang-go="`gatewayPoolId`" pulumi-lang-python="`gateway_pool_id`" pulumi-lang-yaml="`gatewayPoolId`" pulumi-lang-java="`gatewayPoolId`" pulumi-lang-hcl="`gateway_pool_id`">`gatewayPoolId`</span>. Gateway pools require an Infisical Enterprise plan. Requires Infisical v0.159.29 or later.
+     */
+    declare public readonly gatewayPoolId: pulumi.Output<string | undefined>;
     /**
      * The method used to authenticate with Windows (WinRM). Possible values are: username-password
      */
@@ -91,6 +95,7 @@ export class AppConnectionWinrm extends pulumi.CustomResource {
             resourceInputs["credentialsHash"] = state?.credentialsHash;
             resourceInputs["description"] = state?.description;
             resourceInputs["gatewayId"] = state?.gatewayId;
+            resourceInputs["gatewayPoolId"] = state?.gatewayPoolId;
             resourceInputs["method"] = state?.method;
             resourceInputs["name"] = state?.name;
             resourceInputs["projectId"] = state?.projectId;
@@ -99,15 +104,13 @@ export class AppConnectionWinrm extends pulumi.CustomResource {
             if (args?.credentials === undefined && !opts.urn) {
                 throw new Error("Missing required property 'credentials'");
             }
-            if (args?.gatewayId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'gatewayId'");
-            }
             if (args?.method === undefined && !opts.urn) {
                 throw new Error("Missing required property 'method'");
             }
             resourceInputs["credentials"] = args?.credentials;
             resourceInputs["description"] = args?.description;
             resourceInputs["gatewayId"] = args?.gatewayId;
+            resourceInputs["gatewayPoolId"] = args?.gatewayPoolId;
             resourceInputs["method"] = args?.method;
             resourceInputs["name"] = args?.name;
             resourceInputs["projectId"] = args?.projectId;
@@ -135,9 +138,13 @@ export interface AppConnectionWinrmState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The Gateway ID to use for the app connection. Windows (WinRM) connections can only reach the host through a gateway.
+     * The Gateway ID to use for the app connection. Windows (WinRM) connections can only reach the host through a gateway, so set either <span pulumi-lang-nodejs="`gatewayId`" pulumi-lang-dotnet="`GatewayId`" pulumi-lang-go="`gatewayId`" pulumi-lang-python="`gateway_id`" pulumi-lang-yaml="`gatewayId`" pulumi-lang-java="`gatewayId`" pulumi-lang-hcl="`gateway_id`">`gatewayId`</span> or <span pulumi-lang-nodejs="`gatewayPoolId`" pulumi-lang-dotnet="`GatewayPoolId`" pulumi-lang-go="`gatewayPoolId`" pulumi-lang-python="`gateway_pool_id`" pulumi-lang-yaml="`gatewayPoolId`" pulumi-lang-java="`gatewayPoolId`" pulumi-lang-hcl="`gateway_pool_id`">`gatewayPoolId`</span>.
      */
     gatewayId?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the gateway pool to use for the app connection, instead of a single gateway. Windows (WinRM) connections can only reach the host through a gateway, so set either <span pulumi-lang-nodejs="`gatewayId`" pulumi-lang-dotnet="`GatewayId`" pulumi-lang-go="`gatewayId`" pulumi-lang-python="`gateway_id`" pulumi-lang-yaml="`gatewayId`" pulumi-lang-java="`gatewayId`" pulumi-lang-hcl="`gateway_id`">`gatewayId`</span> or <span pulumi-lang-nodejs="`gatewayPoolId`" pulumi-lang-dotnet="`GatewayPoolId`" pulumi-lang-go="`gatewayPoolId`" pulumi-lang-python="`gateway_pool_id`" pulumi-lang-yaml="`gatewayPoolId`" pulumi-lang-java="`gatewayPoolId`" pulumi-lang-hcl="`gateway_pool_id`">`gatewayPoolId`</span>. Gateway pools require an Infisical Enterprise plan. Requires Infisical v0.159.29 or later.
+     */
+    gatewayPoolId?: pulumi.Input<string | undefined>;
     /**
      * The method used to authenticate with Windows (WinRM). Possible values are: username-password
      */
@@ -165,9 +172,13 @@ export interface AppConnectionWinrmArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The Gateway ID to use for the app connection. Windows (WinRM) connections can only reach the host through a gateway.
+     * The Gateway ID to use for the app connection. Windows (WinRM) connections can only reach the host through a gateway, so set either <span pulumi-lang-nodejs="`gatewayId`" pulumi-lang-dotnet="`GatewayId`" pulumi-lang-go="`gatewayId`" pulumi-lang-python="`gateway_id`" pulumi-lang-yaml="`gatewayId`" pulumi-lang-java="`gatewayId`" pulumi-lang-hcl="`gateway_id`">`gatewayId`</span> or <span pulumi-lang-nodejs="`gatewayPoolId`" pulumi-lang-dotnet="`GatewayPoolId`" pulumi-lang-go="`gatewayPoolId`" pulumi-lang-python="`gateway_pool_id`" pulumi-lang-yaml="`gatewayPoolId`" pulumi-lang-java="`gatewayPoolId`" pulumi-lang-hcl="`gateway_pool_id`">`gatewayPoolId`</span>.
      */
-    gatewayId: pulumi.Input<string>;
+    gatewayId?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the gateway pool to use for the app connection, instead of a single gateway. Windows (WinRM) connections can only reach the host through a gateway, so set either <span pulumi-lang-nodejs="`gatewayId`" pulumi-lang-dotnet="`GatewayId`" pulumi-lang-go="`gatewayId`" pulumi-lang-python="`gateway_id`" pulumi-lang-yaml="`gatewayId`" pulumi-lang-java="`gatewayId`" pulumi-lang-hcl="`gateway_id`">`gatewayId`</span> or <span pulumi-lang-nodejs="`gatewayPoolId`" pulumi-lang-dotnet="`GatewayPoolId`" pulumi-lang-go="`gatewayPoolId`" pulumi-lang-python="`gateway_pool_id`" pulumi-lang-yaml="`gatewayPoolId`" pulumi-lang-java="`gatewayPoolId`" pulumi-lang-hcl="`gateway_pool_id`">`gatewayPoolId`</span>. Gateway pools require an Infisical Enterprise plan. Requires Infisical v0.159.29 or later.
+     */
+    gatewayPoolId?: pulumi.Input<string | undefined>;
     /**
      * The method used to authenticate with Windows (WinRM). Possible values are: username-password
      */
