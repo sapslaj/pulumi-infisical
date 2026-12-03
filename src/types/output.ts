@@ -3439,6 +3439,10 @@ export interface PamAccountPostgresConnectionDetails {
      */
     port: number;
     /**
+     * The default schema. Browser sessions open in it and put it first in their search path. Enter it exactly as named, since schema names are case-sensitive. Leave unset to open <span pulumi-lang-nodejs="`public`" pulumi-lang-dotnet="`Public`" pulumi-lang-go="`public`" pulumi-lang-python="`public`" pulumi-lang-yaml="`public`" pulumi-lang-java="`public`" pulumi-lang-hcl="`public`">`public`</span>.
+     */
+    schema?: string;
+    /**
      * The PEM-encoded CA certificate to verify the server with.
      */
     sslCertificate?: string;
