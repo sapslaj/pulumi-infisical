@@ -35,6 +35,11 @@ export type AppConnectionAzureAppConfiguration = import("./appConnectionAzureApp
 export const AppConnectionAzureAppConfiguration: typeof import("./appConnectionAzureAppConfiguration").AppConnectionAzureAppConfiguration = null as any;
 utilities.lazyLoad(exports, ["AppConnectionAzureAppConfiguration"], () => require("./appConnectionAzureAppConfiguration"));
 
+export { AppConnectionAzureBlobStorageArgs, AppConnectionAzureBlobStorageState } from "./appConnectionAzureBlobStorage";
+export type AppConnectionAzureBlobStorage = import("./appConnectionAzureBlobStorage").AppConnectionAzureBlobStorage;
+export const AppConnectionAzureBlobStorage: typeof import("./appConnectionAzureBlobStorage").AppConnectionAzureBlobStorage = null as any;
+utilities.lazyLoad(exports, ["AppConnectionAzureBlobStorage"], () => require("./appConnectionAzureBlobStorage"));
+
 export { AppConnectionAzureClientSecretsArgs, AppConnectionAzureClientSecretsState } from "./appConnectionAzureClientSecrets";
 export type AppConnectionAzureClientSecrets = import("./appConnectionAzureClientSecrets").AppConnectionAzureClientSecrets;
 export const AppConnectionAzureClientSecrets: typeof import("./appConnectionAzureClientSecrets").AppConnectionAzureClientSecrets = null as any;
@@ -968,10 +973,25 @@ export type SecretValidationRuleStaticSecrets = import("./secretValidationRuleSt
 export const SecretValidationRuleStaticSecrets: typeof import("./secretValidationRuleStaticSecrets").SecretValidationRuleStaticSecrets = null as any;
 utilities.lazyLoad(exports, ["SecretValidationRuleStaticSecrets"], () => require("./secretValidationRuleStaticSecrets"));
 
+export { SsoLdapArgs, SsoLdapState } from "./ssoLdap";
+export type SsoLdap = import("./ssoLdap").SsoLdap;
+export const SsoLdap: typeof import("./ssoLdap").SsoLdap = null as any;
+utilities.lazyLoad(exports, ["SsoLdap"], () => require("./ssoLdap"));
+
+export { SsoLdapGroupMapArgs, SsoLdapGroupMapState } from "./ssoLdapGroupMap";
+export type SsoLdapGroupMap = import("./ssoLdapGroupMap").SsoLdapGroupMap;
+export const SsoLdapGroupMap: typeof import("./ssoLdapGroupMap").SsoLdapGroupMap = null as any;
+utilities.lazyLoad(exports, ["SsoLdapGroupMap"], () => require("./ssoLdapGroupMap"));
+
 export { SsoOidcArgs, SsoOidcState } from "./ssoOidc";
 export type SsoOidc = import("./ssoOidc").SsoOidc;
 export const SsoOidc: typeof import("./ssoOidc").SsoOidc = null as any;
 utilities.lazyLoad(exports, ["SsoOidc"], () => require("./ssoOidc"));
+
+export { SsoSamlArgs, SsoSamlState } from "./ssoSaml";
+export type SsoSaml = import("./ssoSaml").SsoSaml;
+export const SsoSaml: typeof import("./ssoSaml").SsoSaml = null as any;
+utilities.lazyLoad(exports, ["SsoSaml"], () => require("./ssoSaml"));
 
 export { SsoSettingsArgs, SsoSettingsState } from "./ssoSettings";
 export type SsoSettings = import("./ssoSettings").SsoSettings;
@@ -1019,6 +1039,8 @@ const _module = {
                 return new AppConnectionAws(name, <any>undefined, { urn })
             case "infisical:index/appConnectionAzureAppConfiguration:AppConnectionAzureAppConfiguration":
                 return new AppConnectionAzureAppConfiguration(name, <any>undefined, { urn })
+            case "infisical:index/appConnectionAzureBlobStorage:AppConnectionAzureBlobStorage":
+                return new AppConnectionAzureBlobStorage(name, <any>undefined, { urn })
             case "infisical:index/appConnectionAzureClientSecrets:AppConnectionAzureClientSecrets":
                 return new AppConnectionAzureClientSecrets(name, <any>undefined, { urn })
             case "infisical:index/appConnectionAzureDevops:AppConnectionAzureDevops":
@@ -1347,8 +1369,14 @@ const _module = {
                 return new SecretValidationRuleSecretRotations(name, <any>undefined, { urn })
             case "infisical:index/secretValidationRuleStaticSecrets:SecretValidationRuleStaticSecrets":
                 return new SecretValidationRuleStaticSecrets(name, <any>undefined, { urn })
+            case "infisical:index/ssoLdap:SsoLdap":
+                return new SsoLdap(name, <any>undefined, { urn })
+            case "infisical:index/ssoLdapGroupMap:SsoLdapGroupMap":
+                return new SsoLdapGroupMap(name, <any>undefined, { urn })
             case "infisical:index/ssoOidc:SsoOidc":
                 return new SsoOidc(name, <any>undefined, { urn })
+            case "infisical:index/ssoSaml:SsoSaml":
+                return new SsoSaml(name, <any>undefined, { urn })
             case "infisical:index/ssoSettings:SsoSettings":
                 return new SsoSettings(name, <any>undefined, { urn })
             case "infisical:index/subOrganization:SubOrganization":
@@ -1368,6 +1396,7 @@ pulumi.runtime.registerResourceModule("infisical", "index/appConnection1password
 pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAdcs", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAws", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAzureAppConfiguration", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAzureBlobStorage", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAzureClientSecrets", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAzureDevops", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/appConnectionAzureKeyVault", _module)
@@ -1532,7 +1561,10 @@ pulumi.runtime.registerResourceModule("infisical", "index/secretTag", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretValidationRuleDynamicSecrets", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretValidationRuleSecretRotations", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretValidationRuleStaticSecrets", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/ssoLdap", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/ssoLdapGroupMap", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/ssoOidc", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/ssoSaml", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/ssoSettings", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/subOrganization", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/subOrganizationGroup", _module)

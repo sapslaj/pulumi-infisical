@@ -79,7 +79,7 @@ export interface AlertChannelsEmailRecipient {
      */
     id: pulumi.Input<string>;
     /**
-     * The type of the recipient. Options: user, group, email, project-admins, project-members. The email type is only for cert-manager, cert-manager.application, cert-manager.signer alerts. The project-admins type notifies the members who have the admin role directly on the project, the project-members type notifies everyone in the project, directly or through a group, and both are only for secret.rotation alerts.
+     * The type of the recipient. Options: user, group, email, project-admins, project-members. The email type is only for cert-manager, cert-manager.application, cert-manager.signer alerts. The project-admins type notifies the members who have the admin role directly on the project, the project-members type notifies everyone in the project, directly or through a group, and both are only for secret.rotation, secret.sync alerts.
      */
     type: pulumi.Input<string>;
 }
@@ -205,6 +205,29 @@ export interface AppConnectionAzureAppConfigurationCredentials {
      * The Azure Active Directory (AAD) tenant ID. Required for client-secret method. For more details, refer to the documentation here infisical.com/docs/integrations/app-connections/azure-app-configuration
      */
     tenantId: pulumi.Input<string>;
+}
+
+export interface AppConnectionAzureBlobStorageCredentials {
+    /**
+     * An access key of the storage account. Required for the access-key method.
+     */
+    accountKey?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the Azure storage account. For more details, refer to the documentation here infisical.com/docs/integrations/app-connections/azure-blob-storage
+     */
+    accountName: pulumi.Input<string>;
+    /**
+     * The client ID of the Microsoft Entra app registration. Required for the client-secret method.
+     */
+    clientId?: pulumi.Input<string | undefined>;
+    /**
+     * The client secret of the Microsoft Entra app registration. Required for the client-secret method.
+     */
+    clientSecret?: pulumi.Input<string | undefined>;
+    /**
+     * The Microsoft Entra tenant ID of the app registration. Required for the client-secret method.
+     */
+    tenantId?: pulumi.Input<string | undefined>;
 }
 
 export interface AppConnectionAzureClientSecretsCredentials {
@@ -3096,7 +3119,11 @@ export interface PamAccountTemplateSettingsPasswordRequirementsRequired {
 
 export interface PamAccountTemplateSettingsRecording {
     /**
-     * The ID of the AWS or S3-Compatible Storage app connection used to store recordings.
+     * The container recordings are stored in when <span pulumi-lang-nodejs="`storageBackend`" pulumi-lang-dotnet="`StorageBackend`" pulumi-lang-go="`storageBackend`" pulumi-lang-python="`storage_backend`" pulumi-lang-yaml="`storageBackend`" pulumi-lang-java="`storageBackend`" pulumi-lang-hcl="`storage_backend`">`storageBackend`</span> is `azure-blob`. Sessions need a gateway version that supports Azure Blob Storage, and the storage account needs a CORS rule allowing GET from your Infisical URL for playback.
+     */
+    azureBlob?: pulumi.Input<inputs.PamAccountTemplateSettingsRecordingAzureBlob | undefined>;
+    /**
+     * The ID of the app connection used to store recordings: an AWS or S3-Compatible Storage connection for `aws-s3`, or an Azure Blob Storage connection for `azure-blob`.
      */
     connectionId?: pulumi.Input<string | undefined>;
     /**
@@ -3108,9 +3135,20 @@ export interface PamAccountTemplateSettingsRecording {
      */
     s3?: pulumi.Input<inputs.PamAccountTemplateSettingsRecordingS3 | undefined>;
     /**
-     * Where recordings are stored: <span pulumi-lang-nodejs="`postgres`" pulumi-lang-dotnet="`Postgres`" pulumi-lang-go="`postgres`" pulumi-lang-python="`postgres`" pulumi-lang-yaml="`postgres`" pulumi-lang-java="`postgres`" pulumi-lang-hcl="`postgres`">`postgres`</span> (Infisical's database) or `aws-s3`, which needs <span pulumi-lang-nodejs="`connectionId`" pulumi-lang-dotnet="`ConnectionId`" pulumi-lang-go="`connectionId`" pulumi-lang-python="`connection_id`" pulumi-lang-yaml="`connectionId`" pulumi-lang-java="`connectionId`" pulumi-lang-hcl="`connection_id`">`connectionId`</span> and <span pulumi-lang-nodejs="`s3`" pulumi-lang-dotnet="`S3`" pulumi-lang-go="`s3`" pulumi-lang-python="`s3`" pulumi-lang-yaml="`s3`" pulumi-lang-java="`s3`" pulumi-lang-hcl="`s3`">`s3`</span>. Defaults to <span pulumi-lang-nodejs="`postgres`" pulumi-lang-dotnet="`Postgres`" pulumi-lang-go="`postgres`" pulumi-lang-python="`postgres`" pulumi-lang-yaml="`postgres`" pulumi-lang-java="`postgres`" pulumi-lang-hcl="`postgres`">`postgres`</span>.
+     * Where recordings are stored: <span pulumi-lang-nodejs="`postgres`" pulumi-lang-dotnet="`Postgres`" pulumi-lang-go="`postgres`" pulumi-lang-python="`postgres`" pulumi-lang-yaml="`postgres`" pulumi-lang-java="`postgres`" pulumi-lang-hcl="`postgres`">`postgres`</span> (Infisical's database), `aws-s3`, which needs <span pulumi-lang-nodejs="`connectionId`" pulumi-lang-dotnet="`ConnectionId`" pulumi-lang-go="`connectionId`" pulumi-lang-python="`connection_id`" pulumi-lang-yaml="`connectionId`" pulumi-lang-java="`connectionId`" pulumi-lang-hcl="`connection_id`">`connectionId`</span> and <span pulumi-lang-nodejs="`s3`" pulumi-lang-dotnet="`S3`" pulumi-lang-go="`s3`" pulumi-lang-python="`s3`" pulumi-lang-yaml="`s3`" pulumi-lang-java="`s3`" pulumi-lang-hcl="`s3`">`s3`</span>, or `azure-blob`, which needs <span pulumi-lang-nodejs="`connectionId`" pulumi-lang-dotnet="`ConnectionId`" pulumi-lang-go="`connectionId`" pulumi-lang-python="`connection_id`" pulumi-lang-yaml="`connectionId`" pulumi-lang-java="`connectionId`" pulumi-lang-hcl="`connection_id`">`connectionId`</span> and <span pulumi-lang-nodejs="`azureBlob`" pulumi-lang-dotnet="`AzureBlob`" pulumi-lang-go="`azureBlob`" pulumi-lang-python="`azure_blob`" pulumi-lang-yaml="`azureBlob`" pulumi-lang-java="`azureBlob`" pulumi-lang-hcl="`azure_blob`">`azureBlob`</span>. Defaults to <span pulumi-lang-nodejs="`postgres`" pulumi-lang-dotnet="`Postgres`" pulumi-lang-go="`postgres`" pulumi-lang-python="`postgres`" pulumi-lang-yaml="`postgres`" pulumi-lang-java="`postgres`" pulumi-lang-hcl="`postgres`">`postgres`</span>.
      */
     storageBackend?: pulumi.Input<string | undefined>;
+}
+
+export interface PamAccountTemplateSettingsRecordingAzureBlob {
+    /**
+     * The name of the container. It must already exist in the connection's storage account.
+     */
+    container: pulumi.Input<string>;
+    /**
+     * An optional prefix for the recording blob names.
+     */
+    keyPrefix?: pulumi.Input<string | undefined>;
 }
 
 export interface PamAccountTemplateSettingsRecordingS3 {
