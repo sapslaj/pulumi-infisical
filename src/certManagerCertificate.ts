@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 export class CertManagerCertificate extends pulumi.CustomResource {
@@ -104,6 +106,10 @@ export class CertManagerCertificate extends pulumi.CustomResource {
      */
     declare public readonly manualRenewOnApplyWithinDays: pulumi.Output<number | undefined>;
     /**
+     * Key-value pairs attached to the certificate, such as an owner or a cost center. Certificate syncs can select certificates by metadata in <span pulumi-lang-nodejs="`certificateFilters`" pulumi-lang-dotnet="`CertificateFilters`" pulumi-lang-go="`certificateFilters`" pulumi-lang-python="`certificate_filters`" pulumi-lang-yaml="`certificateFilters`" pulumi-lang-java="`certificateFilters`" pulumi-lang-hcl="`certificate_filters`">`certificateFilters`</span>. Terraform always reads the certificate's metadata, so when you set it, the plan shows every key it adds or removes, including keys added in Infisical. Changing it updates the certificate in place, and renewals keep it. Removing the attribute leaves the current metadata unchanged; set it to an empty list to remove all metadata. A replacement issues a new certificate with only the metadata in your configuration, so keep <span pulumi-lang-nodejs="`metadata`" pulumi-lang-dotnet="`Metadata`" pulumi-lang-go="`metadata`" pulumi-lang-python="`metadata`" pulumi-lang-yaml="`metadata`" pulumi-lang-java="`metadata`" pulumi-lang-hcl="`metadata`">`metadata`</span> set if certificate syncs depend on it. Metadata is not encrypted, so do not put secrets in it. Requires Infisical v0.158.7 or later.
+     */
+    declare public readonly metadatas: pulumi.Output<outputs.CertManagerCertificateMetadata[]>;
+    /**
      * The not-after (expiration) date of the certificate (RFC3339 format)
      */
     declare public /*out*/ readonly notAfter: pulumi.Output<string>;
@@ -192,6 +198,7 @@ export class CertManagerCertificate extends pulumi.CustomResource {
             resourceInputs["keyUsages"] = state?.keyUsages;
             resourceInputs["locality"] = state?.locality;
             resourceInputs["manualRenewOnApplyWithinDays"] = state?.manualRenewOnApplyWithinDays;
+            resourceInputs["metadatas"] = state?.metadatas;
             resourceInputs["notAfter"] = state?.notAfter;
             resourceInputs["notBefore"] = state?.notBefore;
             resourceInputs["orderId"] = state?.orderId;
@@ -227,6 +234,7 @@ export class CertManagerCertificate extends pulumi.CustomResource {
             resourceInputs["keyUsages"] = args?.keyUsages;
             resourceInputs["locality"] = args?.locality;
             resourceInputs["manualRenewOnApplyWithinDays"] = args?.manualRenewOnApplyWithinDays;
+            resourceInputs["metadatas"] = args?.metadatas;
             resourceInputs["organization"] = args?.organization;
             resourceInputs["ou"] = args?.ou;
             resourceInputs["profileId"] = args?.profileId;
@@ -317,6 +325,10 @@ export interface CertManagerCertificateState {
      * Renew the certificate in place on `terraform apply` once it has fewer than this many days left before expiry. Nothing renews it between applies: if no apply runs before the certificate expires, it can no longer be renewed this way and has to be replaced. Only use it if you apply regularly; otherwise use <span pulumi-lang-nodejs="`autoRenew`" pulumi-lang-dotnet="`AutoRenew`" pulumi-lang-go="`autoRenew`" pulumi-lang-python="`auto_renew`" pulumi-lang-yaml="`autoRenew`" pulumi-lang-java="`autoRenew`" pulumi-lang-hcl="`auto_renew`">`autoRenew`</span> on the application profile. Must be at least 1 and smaller than the certificate lifetime. Not set by default.
      */
     manualRenewOnApplyWithinDays?: pulumi.Input<number | undefined>;
+    /**
+     * Key-value pairs attached to the certificate, such as an owner or a cost center. Certificate syncs can select certificates by metadata in <span pulumi-lang-nodejs="`certificateFilters`" pulumi-lang-dotnet="`CertificateFilters`" pulumi-lang-go="`certificateFilters`" pulumi-lang-python="`certificate_filters`" pulumi-lang-yaml="`certificateFilters`" pulumi-lang-java="`certificateFilters`" pulumi-lang-hcl="`certificate_filters`">`certificateFilters`</span>. Terraform always reads the certificate's metadata, so when you set it, the plan shows every key it adds or removes, including keys added in Infisical. Changing it updates the certificate in place, and renewals keep it. Removing the attribute leaves the current metadata unchanged; set it to an empty list to remove all metadata. A replacement issues a new certificate with only the metadata in your configuration, so keep <span pulumi-lang-nodejs="`metadata`" pulumi-lang-dotnet="`Metadata`" pulumi-lang-go="`metadata`" pulumi-lang-python="`metadata`" pulumi-lang-yaml="`metadata`" pulumi-lang-java="`metadata`" pulumi-lang-hcl="`metadata`">`metadata`</span> set if certificate syncs depend on it. Metadata is not encrypted, so do not put secrets in it. Requires Infisical v0.158.7 or later.
+     */
+    metadatas?: pulumi.Input<pulumi.Input<inputs.CertManagerCertificateMetadata>[] | undefined>;
     /**
      * The not-after (expiration) date of the certificate (RFC3339 format)
      */
@@ -431,6 +443,10 @@ export interface CertManagerCertificateArgs {
      * Renew the certificate in place on `terraform apply` once it has fewer than this many days left before expiry. Nothing renews it between applies: if no apply runs before the certificate expires, it can no longer be renewed this way and has to be replaced. Only use it if you apply regularly; otherwise use <span pulumi-lang-nodejs="`autoRenew`" pulumi-lang-dotnet="`AutoRenew`" pulumi-lang-go="`autoRenew`" pulumi-lang-python="`auto_renew`" pulumi-lang-yaml="`autoRenew`" pulumi-lang-java="`autoRenew`" pulumi-lang-hcl="`auto_renew`">`autoRenew`</span> on the application profile. Must be at least 1 and smaller than the certificate lifetime. Not set by default.
      */
     manualRenewOnApplyWithinDays?: pulumi.Input<number | undefined>;
+    /**
+     * Key-value pairs attached to the certificate, such as an owner or a cost center. Certificate syncs can select certificates by metadata in <span pulumi-lang-nodejs="`certificateFilters`" pulumi-lang-dotnet="`CertificateFilters`" pulumi-lang-go="`certificateFilters`" pulumi-lang-python="`certificate_filters`" pulumi-lang-yaml="`certificateFilters`" pulumi-lang-java="`certificateFilters`" pulumi-lang-hcl="`certificate_filters`">`certificateFilters`</span>. Terraform always reads the certificate's metadata, so when you set it, the plan shows every key it adds or removes, including keys added in Infisical. Changing it updates the certificate in place, and renewals keep it. Removing the attribute leaves the current metadata unchanged; set it to an empty list to remove all metadata. A replacement issues a new certificate with only the metadata in your configuration, so keep <span pulumi-lang-nodejs="`metadata`" pulumi-lang-dotnet="`Metadata`" pulumi-lang-go="`metadata`" pulumi-lang-python="`metadata`" pulumi-lang-yaml="`metadata`" pulumi-lang-java="`metadata`" pulumi-lang-hcl="`metadata`">`metadata`</span> set if certificate syncs depend on it. Metadata is not encrypted, so do not put secrets in it. Requires Infisical v0.158.7 or later.
+     */
+    metadatas?: pulumi.Input<pulumi.Input<inputs.CertManagerCertificateMetadata>[] | undefined>;
     /**
      * The organization (O) for the certificate
      */

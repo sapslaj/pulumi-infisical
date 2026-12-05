@@ -985,6 +985,17 @@ export interface CertManagerApplicationProfileScepConfig {
     signRaWithCa?: pulumi.Input<boolean | undefined>;
 }
 
+export interface CertManagerCertificateMetadata {
+    /**
+     * The metadata key. Between 1 and 255 characters, with no leading or trailing whitespace.
+     */
+    key: pulumi.Input<string>;
+    /**
+     * The metadata value. At most 1020 characters, with no leading or trailing whitespace.
+     */
+    value: pulumi.Input<string>;
+}
+
 export interface CertManagerCertificatePolicyAlgorithms {
     /**
      * List of allowed key algorithms (at least one value when set). Supported values: RSA-2048, RSA-3072, RSA-4096, ECDSA-P256, ECDSA-P521, ECDSA-P384, ML-DSA-44, ML-DSA-65, ML-DSA-87. Issuing a certificate with a post-quantum value (ML-DSA) needs an Infisical Enterprise license. Post-quantum values need Infisical v0.159.12 or later.
