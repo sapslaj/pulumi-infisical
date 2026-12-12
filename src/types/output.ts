@@ -2727,6 +2727,17 @@ export interface GatewayKubernetesAuth {
 export interface GatewayTokenAuth {
 }
 
+export interface GetCertManagerCertificateMetadata {
+    /**
+     * The metadata key.
+     */
+    key: string;
+    /**
+     * The metadata value.
+     */
+    value: string;
+}
+
 export interface GetGroupsGroup {
     /**
      * The ID of the group

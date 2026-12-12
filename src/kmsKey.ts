@@ -52,7 +52,7 @@ export class KmsKey extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The encryption algorithm for the key. Options: aes-256-gcm, aes-128-gcm, RSA_4096, ECC_NIST_P256. Defaults to 'aes-256-gcm'.
+     * The encryption algorithm for the key. Options: aes-256-gcm, aes-128-gcm, RSA_2048, RSA_4096, ECC_NIST_P256. Defaults to 'aes-256-gcm'. RSA_2048 needs Infisical v0.167.23 or later.
      */
     declare public readonly encryptionAlgorithm: pulumi.Output<string>;
     /**
@@ -147,7 +147,7 @@ export interface KmsKeyState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The encryption algorithm for the key. Options: aes-256-gcm, aes-128-gcm, RSA_4096, ECC_NIST_P256. Defaults to 'aes-256-gcm'.
+     * The encryption algorithm for the key. Options: aes-256-gcm, aes-128-gcm, RSA_2048, RSA_4096, ECC_NIST_P256. Defaults to 'aes-256-gcm'. RSA_2048 needs Infisical v0.167.23 or later.
      */
     encryptionAlgorithm?: pulumi.Input<string | undefined>;
     /**
@@ -193,7 +193,7 @@ export interface KmsKeyArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The encryption algorithm for the key. Options: aes-256-gcm, aes-128-gcm, RSA_4096, ECC_NIST_P256. Defaults to 'aes-256-gcm'.
+     * The encryption algorithm for the key. Options: aes-256-gcm, aes-128-gcm, RSA_2048, RSA_4096, ECC_NIST_P256. Defaults to 'aes-256-gcm'. RSA_2048 needs Infisical v0.167.23 or later.
      */
     encryptionAlgorithm?: pulumi.Input<string | undefined>;
     /**

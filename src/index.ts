@@ -420,6 +420,11 @@ export type GatewayEnrollmentToken = import("./gatewayEnrollmentToken").GatewayE
 export const GatewayEnrollmentToken: typeof import("./gatewayEnrollmentToken").GatewayEnrollmentToken = null as any;
 utilities.lazyLoad(exports, ["GatewayEnrollmentToken"], () => require("./gatewayEnrollmentToken"));
 
+export { GetCertManagerCertificateArgs, GetCertManagerCertificateResult, GetCertManagerCertificateOutputArgs } from "./getCertManagerCertificate";
+export const getCertManagerCertificate: typeof import("./getCertManagerCertificate").getCertManagerCertificate = null as any;
+export const getCertManagerCertificateOutput: typeof import("./getCertManagerCertificate").getCertManagerCertificateOutput = null as any;
+utilities.lazyLoad(exports, ["getCertManagerCertificate","getCertManagerCertificateOutput"], () => require("./getCertManagerCertificate"));
+
 export { GetGatewayArgs, GetGatewayResult, GetGatewayOutputArgs } from "./getGateway";
 export const getGateway: typeof import("./getGateway").getGateway = null as any;
 export const getGatewayOutput: typeof import("./getGateway").getGatewayOutput = null as any;
