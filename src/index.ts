@@ -1013,6 +1013,11 @@ export type SubOrganizationGroup = import("./subOrganizationGroup").SubOrganizat
 export const SubOrganizationGroup: typeof import("./subOrganizationGroup").SubOrganizationGroup = null as any;
 utilities.lazyLoad(exports, ["SubOrganizationGroup"], () => require("./subOrganizationGroup"));
 
+export { SubOrganizationIdentityArgs, SubOrganizationIdentityState } from "./subOrganizationIdentity";
+export type SubOrganizationIdentity = import("./subOrganizationIdentity").SubOrganizationIdentity;
+export const SubOrganizationIdentity: typeof import("./subOrganizationIdentity").SubOrganizationIdentity = null as any;
+utilities.lazyLoad(exports, ["SubOrganizationIdentity"], () => require("./subOrganizationIdentity"));
+
 export { WebhookArgs, WebhookState } from "./webhook";
 export type Webhook = import("./webhook").Webhook;
 export const Webhook: typeof import("./webhook").Webhook = null as any;
@@ -1388,6 +1393,8 @@ const _module = {
                 return new SubOrganization(name, <any>undefined, { urn })
             case "infisical:index/subOrganizationGroup:SubOrganizationGroup":
                 return new SubOrganizationGroup(name, <any>undefined, { urn })
+            case "infisical:index/subOrganizationIdentity:SubOrganizationIdentity":
+                return new SubOrganizationIdentity(name, <any>undefined, { urn })
             case "infisical:index/webhook:Webhook":
                 return new Webhook(name, <any>undefined, { urn })
             default:
@@ -1573,6 +1580,7 @@ pulumi.runtime.registerResourceModule("infisical", "index/ssoSaml", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/ssoSettings", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/subOrganization", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/subOrganizationGroup", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/subOrganizationIdentity", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/webhook", _module)
 pulumi.runtime.registerResourcePackage("infisical", {
     version: utilities.getVersion(),
