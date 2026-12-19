@@ -75,11 +75,11 @@ export interface AlertChannelsEmail {
 
 export interface AlertChannelsEmailRecipient {
     /**
-     * The ID of the recipient user or group, which must belong to the scope the alert is created in. For an email recipient this is the email address, which must be on one of your organization's verified email domains. For a project-admins or project-members recipient this is the ID of the project the resource belongs to.
+     * The ID of the recipient user or group, which must belong to the scope the alert is created in. For an email recipient this is the email address, which must be on one of your organization's verified email domains. For a project-admins, project-members or approvers recipient this is the ID of the project the resource belongs to.
      */
     id: string;
     /**
-     * The type of the recipient. Options: user, group, email, project-admins, project-members. The email type is only for cert-manager, cert-manager.application, cert-manager.signer alerts. The project-admins type notifies the members who have the admin role directly on the project, the project-members type notifies everyone in the project, directly or through a group, and both are only for secret.rotation, secret.sync alerts.
+     * The type of the recipient. Options: user, group, email, project-admins, project-members, approvers. The email type is only for cert-manager, cert-manager.application, cert-manager.signer, secret.access-policy, secret.change-policy alerts. The project-admins type notifies the members who have the admin role directly on the project, the project-members type notifies everyone in the project, directly or through a group, and both are only for secret.access-policy, secret.change-policy, secret.rotation, secret.sync alerts. The approvers type notifies the approvers of the request the alert fires for: on a requested event, the approvers of the step the request just reached, and on any other event, all of the request's approvers. It is only for secret.access-policy, secret.change-policy alerts.
      */
     type: string;
 }
@@ -4303,6 +4303,69 @@ export interface SecretRotationAzureClientSecretSecretsMapping {
 }
 
 export interface SecretRotationAzureClientSecretTemporaryParameters {
+}
+
+export interface SecretRotationCloudflareApiTokenParameters {
+    /**
+     * The IP addresses or CIDR blocks the generated Cloudflare API token is restricted to. When omitted, the token can be used from any IP address.
+     */
+    allowedIps?: string[];
+    /**
+     * The IP addresses or CIDR blocks the generated Cloudflare API token is denied from.
+     */
+    disallowedIps?: string[];
+    /**
+     * The name for the generated Cloudflare API token. Infisical appends a timestamp so each rotated token is distinct. At most 100 characters.
+     */
+    name: string;
+    /**
+     * The access policies to attach to the generated Cloudflare API token. Each policy scopes a set of permission groups to the entire account, to all zones in the account, or to a specific set of zones.
+     */
+    policies: outputs.SecretRotationCloudflareApiTokenParametersPolicy[];
+}
+
+export interface SecretRotationCloudflareApiTokenParametersPolicy {
+    /**
+     * Whether the policy grants or denies the permission groups. Supported values: <span pulumi-lang-nodejs="`allow`" pulumi-lang-dotnet="`Allow`" pulumi-lang-go="`allow`" pulumi-lang-python="`allow`" pulumi-lang-yaml="`allow`" pulumi-lang-java="`allow`" pulumi-lang-hcl="`allow`">`allow`</span>, <span pulumi-lang-nodejs="`deny`" pulumi-lang-dotnet="`Deny`" pulumi-lang-go="`deny`" pulumi-lang-python="`deny`" pulumi-lang-yaml="`deny`" pulumi-lang-java="`deny`" pulumi-lang-hcl="`deny`">`deny`</span>.
+     */
+    effect: string;
+    /**
+     * The IDs of the Cloudflare permission groups the policy grants or denies.
+     */
+    permissionGroupIds: string[];
+    /**
+     * The resources the policy applies to. Supported values: <span pulumi-lang-nodejs="`account`" pulumi-lang-dotnet="`Account`" pulumi-lang-go="`account`" pulumi-lang-python="`account`" pulumi-lang-yaml="`account`" pulumi-lang-java="`account`" pulumi-lang-hcl="`account`">`account`</span> (the entire account of the connection), `all-zones` (every zone in the account), <span pulumi-lang-nodejs="`zones`" pulumi-lang-dotnet="`Zones`" pulumi-lang-go="`zones`" pulumi-lang-python="`zones`" pulumi-lang-yaml="`zones`" pulumi-lang-java="`zones`" pulumi-lang-hcl="`zones`">`zones`</span> (the zones in <span pulumi-lang-nodejs="`zoneIds`" pulumi-lang-dotnet="`ZoneIds`" pulumi-lang-go="`zoneIds`" pulumi-lang-python="`zone_ids`" pulumi-lang-yaml="`zoneIds`" pulumi-lang-java="`zoneIds`" pulumi-lang-hcl="`zone_ids`">`zoneIds`</span>).
+     */
+    scope: string;
+    /**
+     * The IDs of the Cloudflare zones the policy applies to. Required when <span pulumi-lang-nodejs="`scope`" pulumi-lang-dotnet="`Scope`" pulumi-lang-go="`scope`" pulumi-lang-python="`scope`" pulumi-lang-yaml="`scope`" pulumi-lang-java="`scope`" pulumi-lang-hcl="`scope`">`scope`</span> is <span pulumi-lang-nodejs="`zones`" pulumi-lang-dotnet="`Zones`" pulumi-lang-go="`zones`" pulumi-lang-python="`zones`" pulumi-lang-yaml="`zones`" pulumi-lang-java="`zones`" pulumi-lang-hcl="`zones`">`zones`</span>, and not allowed for the other scopes.
+     */
+    zoneIds?: string[];
+}
+
+export interface SecretRotationCloudflareApiTokenRotateAtUtc {
+    /**
+     * The hour at which the rotation should occur (UTC).
+     */
+    hours: number;
+    /**
+     * The minute at which the rotation should occur (UTC).
+     */
+    minutes: number;
+}
+
+export interface SecretRotationCloudflareApiTokenSecretsMapping {
+    /**
+     * The name of the secret that the rotated Cloudflare API token value will be mapped to.
+     */
+    apiToken: string;
+    /**
+     * The name of the secret that the rotated Cloudflare API token ID will be mapped to.
+     */
+    tokenId: string;
+}
+
+export interface SecretRotationCloudflareApiTokenTemporaryParameters {
 }
 
 export interface SecretRotationDatadogApiKeyParameters {

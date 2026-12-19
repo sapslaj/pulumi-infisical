@@ -82,6 +82,10 @@ export class SecretRotationMysqlCredentials extends pulumi.CustomResource {
      */
     declare public readonly rotationInterval: pulumi.Output<number>;
     /**
+     * Increment this value to rotate the generated credentials on the next apply. Setting it for the first time on an existing rotation (including after an import) also triggers a rotation. Creating a rotation does not trigger an extra rotation. The value cannot decrease. If the same apply also changes other attributes, such as <span pulumi-lang-nodejs="`parameters`" pulumi-lang-dotnet="`Parameters`" pulumi-lang-go="`parameters`" pulumi-lang-python="`parameters`" pulumi-lang-yaml="`parameters`" pulumi-lang-java="`parameters`" pulumi-lang-hcl="`parameters`">`parameters`</span> or <span pulumi-lang-nodejs="`secretsMapping`" pulumi-lang-dotnet="`SecretsMapping`" pulumi-lang-go="`secretsMapping`" pulumi-lang-python="`secrets_mapping`" pulumi-lang-yaml="`secretsMapping`" pulumi-lang-java="`secretsMapping`" pulumi-lang-hcl="`secrets_mapping`">`secretsMapping`</span>, the rotation can still use their previous values. To avoid this, apply those changes first and increment <span pulumi-lang-nodejs="`rotationVersion`" pulumi-lang-dotnet="`RotationVersion`" pulumi-lang-go="`rotationVersion`" pulumi-lang-python="`rotation_version`" pulumi-lang-yaml="`rotationVersion`" pulumi-lang-java="`rotationVersion`" pulumi-lang-hcl="`rotation_version`">`rotationVersion`</span> in a separate apply. The machine identity needs the Rotate Secrets permission on the rotation.
+     */
+    declare public readonly rotationVersion: pulumi.Output<number | undefined>;
+    /**
      * The folder path to rotate secrets from.
      */
     declare public readonly secretPath: pulumi.Output<string>;
@@ -116,6 +120,7 @@ export class SecretRotationMysqlCredentials extends pulumi.CustomResource {
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["rotateAtUtc"] = state?.rotateAtUtc;
             resourceInputs["rotationInterval"] = state?.rotationInterval;
+            resourceInputs["rotationVersion"] = state?.rotationVersion;
             resourceInputs["secretPath"] = state?.secretPath;
             resourceInputs["secretsMapping"] = state?.secretsMapping;
             resourceInputs["temporaryParameters"] = state?.temporaryParameters;
@@ -148,6 +153,7 @@ export class SecretRotationMysqlCredentials extends pulumi.CustomResource {
             resourceInputs["projectId"] = args?.projectId;
             resourceInputs["rotateAtUtc"] = args?.rotateAtUtc;
             resourceInputs["rotationInterval"] = args?.rotationInterval;
+            resourceInputs["rotationVersion"] = args?.rotationVersion;
             resourceInputs["secretPath"] = args?.secretPath;
             resourceInputs["secretsMapping"] = args?.secretsMapping;
             resourceInputs["temporaryParameters"] = args?.temporaryParameters;
@@ -197,6 +203,10 @@ export interface SecretRotationMysqlCredentialsState {
      * How many days to wait between each rotation.
      */
     rotationInterval?: pulumi.Input<number | undefined>;
+    /**
+     * Increment this value to rotate the generated credentials on the next apply. Setting it for the first time on an existing rotation (including after an import) also triggers a rotation. Creating a rotation does not trigger an extra rotation. The value cannot decrease. If the same apply also changes other attributes, such as <span pulumi-lang-nodejs="`parameters`" pulumi-lang-dotnet="`Parameters`" pulumi-lang-go="`parameters`" pulumi-lang-python="`parameters`" pulumi-lang-yaml="`parameters`" pulumi-lang-java="`parameters`" pulumi-lang-hcl="`parameters`">`parameters`</span> or <span pulumi-lang-nodejs="`secretsMapping`" pulumi-lang-dotnet="`SecretsMapping`" pulumi-lang-go="`secretsMapping`" pulumi-lang-python="`secrets_mapping`" pulumi-lang-yaml="`secretsMapping`" pulumi-lang-java="`secretsMapping`" pulumi-lang-hcl="`secrets_mapping`">`secretsMapping`</span>, the rotation can still use their previous values. To avoid this, apply those changes first and increment <span pulumi-lang-nodejs="`rotationVersion`" pulumi-lang-dotnet="`RotationVersion`" pulumi-lang-go="`rotationVersion`" pulumi-lang-python="`rotation_version`" pulumi-lang-yaml="`rotationVersion`" pulumi-lang-java="`rotationVersion`" pulumi-lang-hcl="`rotation_version`">`rotationVersion`</span> in a separate apply. The machine identity needs the Rotate Secrets permission on the rotation.
+     */
+    rotationVersion?: pulumi.Input<number | undefined>;
     /**
      * The folder path to rotate secrets from.
      */
@@ -251,6 +261,10 @@ export interface SecretRotationMysqlCredentialsArgs {
      * How many days to wait between each rotation.
      */
     rotationInterval?: pulumi.Input<number | undefined>;
+    /**
+     * Increment this value to rotate the generated credentials on the next apply. Setting it for the first time on an existing rotation (including after an import) also triggers a rotation. Creating a rotation does not trigger an extra rotation. The value cannot decrease. If the same apply also changes other attributes, such as <span pulumi-lang-nodejs="`parameters`" pulumi-lang-dotnet="`Parameters`" pulumi-lang-go="`parameters`" pulumi-lang-python="`parameters`" pulumi-lang-yaml="`parameters`" pulumi-lang-java="`parameters`" pulumi-lang-hcl="`parameters`">`parameters`</span> or <span pulumi-lang-nodejs="`secretsMapping`" pulumi-lang-dotnet="`SecretsMapping`" pulumi-lang-go="`secretsMapping`" pulumi-lang-python="`secrets_mapping`" pulumi-lang-yaml="`secretsMapping`" pulumi-lang-java="`secretsMapping`" pulumi-lang-hcl="`secrets_mapping`">`secretsMapping`</span>, the rotation can still use their previous values. To avoid this, apply those changes first and increment <span pulumi-lang-nodejs="`rotationVersion`" pulumi-lang-dotnet="`RotationVersion`" pulumi-lang-go="`rotationVersion`" pulumi-lang-python="`rotation_version`" pulumi-lang-yaml="`rotationVersion`" pulumi-lang-java="`rotationVersion`" pulumi-lang-hcl="`rotation_version`">`rotationVersion`</span> in a separate apply. The machine identity needs the Rotate Secrets permission on the rotation.
+     */
+    rotationVersion?: pulumi.Input<number | undefined>;
     /**
      * The folder path to rotate secrets from.
      */

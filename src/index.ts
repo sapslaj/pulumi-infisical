@@ -828,6 +828,11 @@ export type SecretRotationAzureClientSecret = import("./secretRotationAzureClien
 export const SecretRotationAzureClientSecret: typeof import("./secretRotationAzureClientSecret").SecretRotationAzureClientSecret = null as any;
 utilities.lazyLoad(exports, ["SecretRotationAzureClientSecret"], () => require("./secretRotationAzureClientSecret"));
 
+export { SecretRotationCloudflareApiTokenArgs, SecretRotationCloudflareApiTokenState } from "./secretRotationCloudflareApiToken";
+export type SecretRotationCloudflareApiToken = import("./secretRotationCloudflareApiToken").SecretRotationCloudflareApiToken;
+export const SecretRotationCloudflareApiToken: typeof import("./secretRotationCloudflareApiToken").SecretRotationCloudflareApiToken = null as any;
+utilities.lazyLoad(exports, ["SecretRotationCloudflareApiToken"], () => require("./secretRotationCloudflareApiToken"));
+
 export { SecretRotationDatadogApiKeyArgs, SecretRotationDatadogApiKeyState } from "./secretRotationDatadogApiKey";
 export type SecretRotationDatadogApiKey = import("./secretRotationDatadogApiKey").SecretRotationDatadogApiKey;
 export const SecretRotationDatadogApiKey: typeof import("./secretRotationDatadogApiKey").SecretRotationDatadogApiKey = null as any;
@@ -1319,6 +1324,8 @@ const _module = {
                 return new SecretRotationAwsIamUserSecret(name, <any>undefined, { urn })
             case "infisical:index/secretRotationAzureClientSecret:SecretRotationAzureClientSecret":
                 return new SecretRotationAzureClientSecret(name, <any>undefined, { urn })
+            case "infisical:index/secretRotationCloudflareApiToken:SecretRotationCloudflareApiToken":
+                return new SecretRotationCloudflareApiToken(name, <any>undefined, { urn })
             case "infisical:index/secretRotationDatadogApiKey:SecretRotationDatadogApiKey":
                 return new SecretRotationDatadogApiKey(name, <any>undefined, { urn })
             case "infisical:index/secretRotationGcpServiceAccountKey:SecretRotationGcpServiceAccountKey":
@@ -1543,6 +1550,7 @@ pulumi.runtime.registerResourceModule("infisical", "index/secretImport", _module
 pulumi.runtime.registerResourceModule("infisical", "index/secretRotationAuth0ClientSecret", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretRotationAwsIamUserSecret", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretRotationAzureClientSecret", _module)
+pulumi.runtime.registerResourceModule("infisical", "index/secretRotationCloudflareApiToken", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretRotationDatadogApiKey", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretRotationGcpServiceAccountKey", _module)
 pulumi.runtime.registerResourceModule("infisical", "index/secretRotationLdapPassword", _module)
