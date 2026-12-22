@@ -54,6 +54,10 @@ export class Identity extends pulumi.CustomResource {
      */
     declare public readonly hasDeleteProtection: pulumi.Output<boolean>;
     /**
+     * Whether the identity is disabled. A disabled identity cannot log in with any auth method, and Infisical refuses its existing access tokens until it is enabled again. Defaults to false, so an apply re-enables an identity that was disabled outside of Terraform. If you disable identities outside of Terraform, for example in the Infisical UI during an incident, add <span pulumi-lang-nodejs="`isDisabled`" pulumi-lang-dotnet="`IsDisabled`" pulumi-lang-go="`isDisabled`" pulumi-lang-python="`is_disabled`" pulumi-lang-yaml="`isDisabled`" pulumi-lang-java="`isDisabled`" pulumi-lang-hcl="`is_disabled`">`isDisabled`</span> to `lifecycle.ignore_changes`. To change this value, the provider's identity needs the Edit permission on identities and a role that is not less privileged than the target identity. Requires an Infisical version that supports disabling machine identities.
+     */
+    declare public readonly isDisabled: pulumi.Output<boolean>;
+    /**
      * The metadata associated with this identity
      */
     declare public readonly metadatas: pulumi.Output<outputs.IdentityMetadata[] | undefined>;
@@ -85,6 +89,7 @@ export class Identity extends pulumi.CustomResource {
             const state = argsOrState as IdentityState | undefined;
             resourceInputs["authModes"] = state?.authModes;
             resourceInputs["hasDeleteProtection"] = state?.hasDeleteProtection;
+            resourceInputs["isDisabled"] = state?.isDisabled;
             resourceInputs["metadatas"] = state?.metadatas;
             resourceInputs["name"] = state?.name;
             resourceInputs["orgId"] = state?.orgId;
@@ -98,6 +103,7 @@ export class Identity extends pulumi.CustomResource {
                 throw new Error("Missing required property 'role'");
             }
             resourceInputs["hasDeleteProtection"] = args?.hasDeleteProtection;
+            resourceInputs["isDisabled"] = args?.isDisabled;
             resourceInputs["metadatas"] = args?.metadatas;
             resourceInputs["name"] = args?.name;
             resourceInputs["orgId"] = args?.orgId;
@@ -121,6 +127,10 @@ export interface IdentityState {
      * Whether the identity has delete protection, defaults to false
      */
     hasDeleteProtection?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the identity is disabled. A disabled identity cannot log in with any auth method, and Infisical refuses its existing access tokens until it is enabled again. Defaults to false, so an apply re-enables an identity that was disabled outside of Terraform. If you disable identities outside of Terraform, for example in the Infisical UI during an incident, add <span pulumi-lang-nodejs="`isDisabled`" pulumi-lang-dotnet="`IsDisabled`" pulumi-lang-go="`isDisabled`" pulumi-lang-python="`is_disabled`" pulumi-lang-yaml="`isDisabled`" pulumi-lang-java="`isDisabled`" pulumi-lang-hcl="`is_disabled`">`isDisabled`</span> to `lifecycle.ignore_changes`. To change this value, the provider's identity needs the Edit permission on identities and a role that is not less privileged than the target identity. Requires an Infisical version that supports disabling machine identities.
+     */
+    isDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * The metadata associated with this identity
      */
@@ -147,6 +157,10 @@ export interface IdentityArgs {
      * Whether the identity has delete protection, defaults to false
      */
     hasDeleteProtection?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the identity is disabled. A disabled identity cannot log in with any auth method, and Infisical refuses its existing access tokens until it is enabled again. Defaults to false, so an apply re-enables an identity that was disabled outside of Terraform. If you disable identities outside of Terraform, for example in the Infisical UI during an incident, add <span pulumi-lang-nodejs="`isDisabled`" pulumi-lang-dotnet="`IsDisabled`" pulumi-lang-go="`isDisabled`" pulumi-lang-python="`is_disabled`" pulumi-lang-yaml="`isDisabled`" pulumi-lang-java="`isDisabled`" pulumi-lang-hcl="`is_disabled`">`isDisabled`</span> to `lifecycle.ignore_changes`. To change this value, the provider's identity needs the Edit permission on identities and a role that is not less privileged than the target identity. Requires an Infisical version that supports disabling machine identities.
+     */
+    isDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * The metadata associated with this identity
      */

@@ -31,6 +31,7 @@ export interface GetIdentityResult {
     readonly customRoleId: string;
     readonly hasDeleteProtection: boolean;
     readonly id: string;
+    readonly isDisabled: boolean;
     readonly metadatas: outputs.GetIdentityMetadata[];
     readonly name: string;
     readonly orgId: string;

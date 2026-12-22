@@ -2790,6 +2790,10 @@ export interface GetIdentitiesListIdentity {
      */
     id: string;
     /**
+     * Whether the identity is disabled. A disabled identity cannot log in with any auth method, and Infisical refuses its existing access tokens. Always false on an Infisical version that does not support disabling machine identities.
+     */
+    isDisabled: boolean;
+    /**
      * The name of the identity
      */
     name: string;
